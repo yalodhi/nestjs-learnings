@@ -26,6 +26,7 @@ nestjs-learning/
 
 # Modules
 Modules are the building blocks of a NestJS application.
+
 @Module({
   imports: [],
   controllers: [UsersController],
@@ -35,6 +36,7 @@ export class UsersModule {}
 
 # Controllers
 Controllers handle routes and requests.
+
 @Controller('users')
 export class UsersController {
   @Get()
@@ -45,6 +47,7 @@ export class UsersController {
 
 # Providers (Services)
 Providers (usually Services) handle business logic.
+
 @Injectable()
 export class UsersService {
   private users = [];
@@ -54,6 +57,7 @@ export class UsersService {
 }
 
 # REST API CRUD Example
+
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
@@ -81,6 +85,7 @@ export class UsersController {
 
 # Middleware
 Middleware executes before route handlers.
+
 @Injectable()
 export class LoggerMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction) {
@@ -90,6 +95,7 @@ export class LoggerMiddleware implements NestMiddleware {
 }
 
 Apply it in app.module.ts:
+
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(LoggerMiddleware).forRoutes('*');
@@ -98,8 +104,8 @@ export class AppModule implements NestModule {
 
 # Pipes & Validation
 DTO (Data Transfer Object) with validation:
-import { IsString, IsInt } from 'class-validator';
 
+import { IsString, IsInt } from 'class-validator';
 export class CreateUserDto {
   @IsString()
   name: string;
@@ -108,6 +114,7 @@ export class CreateUserDto {
   age: number;
 }
 Apply globally in main.ts:
+
 app.useGlobalPipes(new ValidationPipe());
 
 # Exceptions
